@@ -1,0 +1,508 @@
+===========================================
+To create and add your custom license:
+
+Create a LICENSE file in your project root. 
+Paste your license text:
+All rights reserved. Copyright (c) 2026 Your Name.
+
+You may not use, copy, modify, or distribute this software without prior written permission.
+
+If you wish to use this code, you must:
+1. Obtain my permission via email.
+2. Give clear credit to the original author.
+3. Pay a royalty fee if used commercially (fee to be agreed upon).
+
+Contact: your.email@example.com
+
+Commit and push to GitHub. 
+To mention it in README.md under License & Contribution:
+
+## License & Contribution
+This project is protected under copyright.  
+Usage requires written permission.  
+See [LICENSE](LICENSE) for details.
+
+or ## License & Contribution
+my name License – see [LICENSE](LICENSE) for details.   
+============================================
+Detailed README File for Your Django Project
+1. Project Title & Description
+# My Django Project
+A simple web application built with **Django 4.2.7** and **Python 3.9.6**.  
+Includes WebSocket support for real-time chat functionality.
+
+2. Requirements
+Python 3.9.6
+Django 4.2.7
+Virtual environment (.venv)
+WebSocket support via channels (if used) 
+3. Setup Instructions
+## 🔧 Setup
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/yourusername/yourproject.git
+   cd yourproject
+
+Create and activate virtual environment:
+python -m venv .venv
+source .venv/bin/activate    # macOS/Linux
+.venv\Scripts\activate       # Windows
+
+Install dependencies:
+pip install -r requirements.txt
+
+If no requirements.txt, install Django:
+pip install Django==4.2.7
+Run database migrations:
+python manage.py makemigrations
+python manage.py migrate
+
+Create superuser (optional):
+python manage.py createsuperuser
+
+Start the development server:
+python manage.py runserver
+
+Visit http://127.0.0.1:8000 to view the app.
+
+#### 4. **Environment Variables**
+```markdown
+## 🔐 Environment Setup
+Create a `.env` file in the project root:
+
+DEBUG=True SECRET_KEY=your-long-random-secret-key-here
+
+
+> ⚠️ **Never commit `.env` to GitHub.** It's already in `.gitignore`.
+
+5. Project Structure (Optional)
+## 📁 Project Structure
+- `manage.py` – Django CLI
+- `core/` – Main app (or your app name)
+- `requirements.txt` – Dependencies
+- `.env` – Environment variables
+- `.gitignore` – Files not tracked by Git
+
+6. Usage
+## 🚀 Usage
+- Web server: `http://127.0.0.1:8000`
+- Admin panel: `http://127.0.0.1:8000/admin`
+- Chat (WebSocket): `ws://localhost:8000/ws/chat/`
+
+7. License & Contribution (Optional)
+## 📄 License
+MIT License – see `LICENSE` for details.
+
+## 🤝 Contributing
+Feel free to fork and improve. Pull requests welcome!
+
+=========================================================
+Proper Steps to Set Up Your Django Project (Python 3.9.6, Django 4.2.7)
+Open Project Directory
+cd path/to/your/project
+
+Create & Activate Virtual Environment (.venv)
+python -m venv .venv
+source .venv/bin/activate    # macOS/Linux
+.venv\Scripts\activate       # Windows
+
+Install Django 4.2.7
+pip install Django==4.2.7
+
+Install Other Dependencies (if any)
+If you have requirements.txt:
+pip install -r requirements.txt
+
+Run Migrations
+python manage.py makemigrations
+python manage.py migrate
+
+Create Superuser (Optional)
+python manage.py createsuperuser
+
+Run Development Server
+python manage.py runserver
+
+✅ Visit http://127.0.0.1:8000 to verify. 
+============================================
+django=4.2.7
+Python=3.9.6
+============================================
+asgiref==3.11.0
+attrs==25.4.0
+autobahn==24.4.2
+Automat==25.4.16
+cffi==2.0.0
+channels==4.0.0
+constantly==23.10.4
+cryptography==46.0.4
+daphne==4.2.1
+Django==4.2.7
+hyperlink==21.0.0
+idna==3.11
+Incremental==24.11.0
+packaging==26.0
+pyasn1==0.6.2
+pyasn1_modules==0.4.2
+pycparser==2.23
+pyOpenSSL==25.3.0
+service-identity==24.2.0
+sqlparse==0.5.5
+tomli==2.4.0
+Twisted==25.5.0
+txaio==23.6.1
+typing_extensions==4.15.0
+zope.interface==8.0.1
+======================================================
+pip install -r requirements.txt when copy or Download
+======================================================
+Common Reasons a Copied Django Project Fails to Run
+1. Virtual Environment Issues
+The virtual environment contains hardcoded paths. When you copy a project, the virtual environment may not work in the new location.
+✅ Fix: Delete the old venv/ folder and create a new one:
+
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+
+django project copy virtual environment broken
+
+
+
+
+
+2. Missing or Incorrect Permissions
+On Linux/macOS, manage.py may lack execute permissions.
+✅ Fix: Make it executable:
+
+chmod +x manage.py
+
+3. Database Path or State Mismatch
+If using SQLite, the database file (db.sqlite3) must be copied too. If migrations are out of sync:
+✅ Fix: Run:
+
+python manage.py makemigrations
+python manage.py migrate
+
+
+SQLite
+serverless relational database management system (RDBMS)
+Wikipedia
+sqlite.org
+SQLite370
+4. Cached or Old Python Bytecode
+Python generates __pycache__ and .pyc files that can cause conflicts.
+✅ Fix: Clear cache:
+
+find . -name "__pycache__" -exec rm -r {} +
+find . -name "*.pyc" -delete
+
+5. Environment Variables Not Set
+Ensure SECRET_KEY, DEBUG, and database settings are correctly configured in the new environment. 
+
+Always test with:
+
+python manage.py check --deploy
+=================================================
+
+CURRENT WORKING FEATURES (A → Z)
+🔐 AUTH & ACCOUNTS (accounts app)
+✅ Authentication
+
+✔️ Sign up
+
+✔️ Sign in
+
+✔️ Logout
+
+✔️ Session-based auth
+
+✔️ Protected routes (@login_required)
+
+✅ User Profile
+
+✔️ View own profile
+
+✔️ View other user profile
+
+✔️ Username + full name shown
+
+✔️ Profile page routing works
+
+🤝 FRIEND SYSTEM (Facebook-style, NOT Instagram)
+✅ Friend Request Flow
+
+✔️ Send friend request
+
+✔️ Cancel request (requested → add friend)
+
+✔️ Accept friend request
+
+✔️ Reject friend request
+
+✔️ Unfriend
+
+✅ Friend State Logic (IMPORTANT)
+
+Each user is correctly in ONE state:
+
+NONE → Add Friend
+
+SENT → Requested
+
+RECEIVED → Accept / Reject
+
+FRIENDS → Unfriend
+
+✅ Explore / Find People
+
+✔️ Excludes self
+
+✔️ Excludes existing friends
+
+✔️ Shows correct button per state
+
+✔️ Real-time UI update (no reload)
+
+✔️ Search filter (client-side)
+
+👥 FRIEND LIST
+✅ Friends Page
+
+✔️ Shows all friends
+
+✔️ Unfriend button works
+
+✔️ Real-time unfriend (reload-based for now)
+
+🔔 NOTIFICATIONS (Clean separation)
+✅ Notifications Page
+
+✔️ Shows ONLY text messages
+
+✔️ Example:
+
+u1 sent you a friend request
+5 minutes ago
+
+u1 accepted your friend request
+28 minutes ago
+
+
+✔️ No action buttons (Accept/Reject removed)
+
+✔️ Auto mark as read
+
+✔️ Time formatting works
+
+✅ Friend Requests Page (Separate)
+
+✔️ Dedicated page for requests
+
+✔️ Shows:
+
+Username
+
+Full name
+
+Accept / Reject buttons
+
+✔️ Correct routing
+
+✔️ No 404s
+
+💬 DIRECT MESSAGES (DM)
+✅ DM Access Rules
+
+✔️ Only friends can DM
+
+✔️ Non-friends redirected safely
+
+✔️ Cannot DM yourself
+
+✅ Chat Creation
+
+✔️ Chat auto-created when first message sent
+
+✔️ Existing chat reused
+
+✔️ Chat participants verified (security)
+
+⚡ REAL-TIME CHAT (WebSocket + Django Channels)
+✅ WebSocket Infrastructure
+
+✔️ Django Channels configured
+
+✔️ ASGI working
+
+✔️ WebSocket routing works
+
+✔️ Authenticated sockets only
+
+✅ Real-Time Messaging
+
+✔️ Message send via WebSocket
+
+✔️ Message receive via WebSocket
+
+✔️ No page refresh needed
+
+✔️ Messages stored in DB
+
+✅ Typing Indicator (STEP 2 DONE)
+
+✔️ “typing…” appears
+
+✔️ Auto hides after timeout
+
+✔️ Not echoed back to sender
+
+✅ Online / Offline Status (STEP 4 PARTIAL)
+
+✔️ Online when socket connects
+
+✔️ Offline when socket disconnects
+
+✔️ Status broadcast to other user
+
+❌ “Last seen X minutes ago” logic not yet implemented
+(we discussed it, not coded yet)
+
+✅ Delivered / Seen (STEP 3 PARTIAL)
+
+✔️ ✔ Delivered when message saved
+
+✔️ ✔✔ Seen when chat opened
+
+❌ Per-message seen timestamps not yet
+
+🔍 SEARCH (WhatsApp-style)
+✅ Chat Search
+
+✔️ Shows existing chats
+
+✔️ Click → opens DM
+
+✅ Friend Search (Important)
+
+✔️ Shows friends even if NO chat exists
+
+✔️ Click → opens DM
+
+✔️ Chat auto-created on first message
+
+❌ Explore not mixed into chat search (by design)
+
+Explore = new people
+
+Search = chats + friends only
+✔️ This separation is correct
+
+👥 GROUP CHAT (FOUNDATION READY)
+✅ Group Models
+
+✔️ Group
+
+✔️ GroupMember
+
+✔️ Roles (ADMIN / MEMBER)
+
+✔️ GroupMessage
+
+✅ Group WebSocket
+
+✔️ Group messages real-time
+
+✔️ Group typing indicator
+
+✔️ Group online/offline status
+
+✔️ Membership validation
+
+❌ Group UI features (not done yet)
+
+Rename group
+
+Change icon
+
+Remove member
+
+Delete group
+
+Group info screen
+
+(Backend is ready, UI pending)
+
+🧱 SECURITY & STABILITY
+✅ Security
+
+✔️ Auth required everywhere
+
+✔️ WebSocket participant checks
+
+✔️ Group membership checks
+
+✔️ Message length + abuse prevention
+
+✔️ Self-action prevention
+
+✅ Architecture
+
+✔️ Clean separation:
+
+accounts
+
+chat
+
+notifications
+
+✔️ Scalable DB design
+
+✔️ Version-ready (v1 → v2 → v3)
+
+❌ NOT YET IMPLEMENTED (INTENTIONALLY)
+
+These are planned, not broken:
+
+DM (v2+)
+
+❌ Block / Unblock
+
+❌ Clear chat
+
+❌ Delete message (for me / everyone)
+
+❌ Edit message (5 min window)
+
+Group (v1.5+)
+
+❌ Group info page
+
+❌ Rename group
+
+❌ Change group icon
+
+❌ Remove member
+
+❌ Delete group
+
+Presence (v1.2)
+
+❌ Last seen “5 min ago”
+
+❌ Exact timestamp
+
+❌ Online dot in chat list
+
+🧠 BIG PICTURE STATUS
+
+You have already built:
+
+✅ WhatsApp-level real-time DM core
+✅ Facebook-style friend system
+✅ Clean notification system
+✅ Proper search logic
+✅ Scalable group foundation
+
+This is NOT a beginner project anymore.

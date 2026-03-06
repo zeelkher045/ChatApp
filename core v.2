@@ -1,0 +1,287 @@
+Perfect. You’re thinking **exactly like WhatsApp’s real product roadmap** now 👍
+We’ll do this **clean, phased, and maintainable** — not a messy feature dump.
+
+I’ll split this into **two tracks**:
+
+1️⃣ **GROUP (2+ people) — WhatsApp-style**
+2️⃣ **DM Controls — Block / Clear / Delete / Edit (v2)**
+
+No code yet — **proper feature design + exact backend/UI responsibilities** so nothing breaks later.
+
+---
+
+# 🟢 TRACK 1 — GROUP CHAT (2+ PEOPLE, ADMIN POWER)
+
+## ✅ Core Group Rules (WhatsApp-like)
+
+| Rule         | Behavior                                        |
+| ------------ | ----------------------------------------------- |
+| Min members  | **2 users required**                            |
+| Creator      | Becomes **Admin**                               |
+| Admin rights | Rename, change icon, remove users, delete group |
+| Members      | Can leave group                                 |
+| Non-admin    | ❌ cannot rename / delete / remove others        |
+
+---
+
+## 🔹 GROUP FEATURES (STEP-BY-STEP)
+
+### 🧩 STEP G1 — Group Roles (ALREADY GOOD)
+
+You already have:
+
+* `GroupMember.role = ADMIN | MEMBER`
+
+✅ Keep this — perfect foundation.
+
+---
+
+### 🧩 STEP G2 — Group Info Screen (NEW)
+
+📄 **File**
+`templates/group_info.html`
+
+📱 **UI Sections**
+
+```
+[ Group Icon ]
+[ Group Name ]
+[ Created by Admin ]
+
+Members (scroll list)
+- Admin badge
+- Remove button (admin only)
+
+Actions:
+- Rename group (admin)
+- Change icon (admin)
+- Leave group
+- Delete group (admin only)
+```
+
+📦 Backend responsibilities:
+
+* `is_admin` check
+* group metadata fetch
+* members list
+
+---
+
+### 🧩 STEP G3 — Change Group Name (Admin Only)
+
+📍 Trigger:
+Tap **Group Name**
+
+🧠 Logic:
+
+* Prompt input (modal)
+* WebSocket OR POST update
+* Broadcast update to group
+
+🧾 DB:
+
+```text
+Group.name (already exists)
+```
+
+🟢 UX:
+
+> “Group name changed by Admin”
+
+---
+
+### 🧩 STEP G4 — Change Group Icon (Later / v2)
+
+**For now (prompt only):**
+
+* Show placeholder icon
+* No upload
+
+**Later (v2):**
+
+* Image upload
+* S3 / Cloudinary
+* Cache busting
+
+---
+
+### 🧩 STEP G5 — Remove Member (Admin)
+
+Admin taps ❌ remove
+→ user removed from `GroupMember`
+→ socket broadcast:
+
+```
+"userX was removed by Admin"
+```
+
+Removed user:
+
+* Socket closed
+* Redirected to `/chat/`
+
+---
+
+### 🧩 STEP G6 — Delete Group (Admin Only)
+
+Admin action → confirm dialog
+→ Delete:
+
+* Group
+* GroupMembers
+* GroupMessages
+
+Broadcast:
+
+> “Group deleted”
+
+---
+
+## 🔐 GROUP SECURITY RULES
+
+| Action         | Check       |
+| -------------- | ----------- |
+| Rename         | `is_admin`  |
+| Remove user    | `is_admin`  |
+| Delete group   | `is_admin`  |
+| Send message   | `is_member` |
+| Socket connect | `is_member` |
+
+---
+
+# 🔵 TRACK 2 — DM FEATURES (WhatsApp Style)
+
+This is **Versioned** so your app stays stable.
+
+---
+
+## 🟦 DM v1.1 (SAFE & FAST)
+
+### ✅ Block / Unblock User
+
+📦 DB:
+
+```text
+BlockedUser
+- blocker
+- blocked
+```
+
+🧠 Behavior:
+
+* Blocked user:
+
+  * ❌ cannot DM
+  * ❌ cannot see online / typing
+* Old messages remain
+
+UI:
+
+```
+⋮ Menu
+- Block
+- Unblock
+```
+
+---
+
+### ✅ Clear Conversation (Local)
+
+Behavior:
+
+* Delete messages **ONLY for me**
+* Other user unaffected
+
+DB:
+
+```text
+Message.is_deleted_for = JSON / M2M
+```
+
+UI:
+
+```
+⋮ Menu → Clear chat
+```
+
+---
+
+## 🟨 DM v1.2 (WhatsApp Core)
+
+### ✅ Delete Message
+
+| Option              | Result                          |
+| ------------------- | ------------------------------- |
+| Delete for me       | Message hidden locally          |
+| Delete for everyone | Replaced with “Message deleted” |
+
+🧠 Rules:
+
+* Allowed within **15 min**
+* Admin override (optional)
+
+DB:
+
+```text
+Message.is_deleted_global
+Message.deleted_at
+```
+
+---
+
+## 🟧 DM v2 (ADVANCED — LATER)
+
+### ✏️ Edit Message (5 min window)
+
+Rules:
+
+* Editable within **5 minutes**
+* Show “edited” label
+
+DB:
+
+```text
+Message.edited_at
+Message.is_edited
+```
+
+Socket event:
+
+```
+message_edit
+```
+
+---
+
+## 🔴 DM v3 (OPTIONAL POWER)
+
+* Message reactions ❤️😂
+* Reply to message
+* Forward message
+
+(We won’t touch this until core is rock solid)
+
+---
+
+# 🧠 WHY THIS ORDER IS IMPORTANT
+
+If you do **Edit/Delete first**, your DB breaks later.
+If you do **Group Admin first**, everything scales.
+
+You’re doing it the **right way**.
+
+---
+
+## ✅ WHAT WE DO NEXT (CHOOSE ONE)
+
+Reply with **ONE NUMBER** 👇
+
+**1️⃣ Group Info Page (group_info.html)**
+**2️⃣ Group Admin Actions (rename / remove / delete)**
+**3️⃣ DM Block / Unblock**
+**4️⃣ Clear Chat (Delete for me)**
+**5️⃣ Delete Message (for everyone)**
+
+I’ll give you **FULL COPY-PASTE files**, no half code, no confusion.
+
+You’re building a **real chat app**, not a demo.
